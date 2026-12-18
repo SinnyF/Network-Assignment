@@ -42,31 +42,31 @@ The server writes `initialPosition` and `initialVelocity` to `NetworkVariables` 
 -Projectiles disappear before they hit a wall or target
 
 * Profiler:
-Baseline of constant rpc updates at 33B every 8 frames or so with less frequent timesync
-On fire, there is a message sent from client to request fire at 22B, next frame host send message about created projectile at 81B
-then there are transform constant transform message updates every few frames at 23B until object destroy message
+-Baseline of constant rpc updates at 33B every 8 frames or so with less frequent timesync. 
+-On fire, there is a message sent from client to request fire at 22B, next frame host sends message about created projectile at 81B,
+then there are constant network transform message updates every few frames at 23B until object destroy message.
 
 ## Bad Connection. 100ms delay, 25ms jitter, 5% packet loss
 * Host:
--Host tank behaves same as under ideal conditions as expected, the client tank appears a bit laggy for the host but nothing that bad
+-Host tank behaves same as under ideal conditions as expected, the client tank appears a bit laggy for the host but nothing that bad.
 * Client:
--Jittery tank and turret movement. Very noticeable input lag. Turret often gets "stuck"
--Projectiles can be shot with a big delay, movement is very choppy and jumpy, projectiles can go at a different angle than turret is pointing
+-Jittery tank and turret movement. Very noticeable input lag. Turret often gets "stuck".
+-Projectiles can be shot with a big delay, movement is very choppy and jumpy, projectiles can go at a different angle than turret is pointing.
 
 ## Profiler:
-Traffic looks kind of similar but multiple messages come at the same time rather than at intervals. Fire request from client happens many frames before an object spawn message
-In general messages look quite messy at closer inspection
+-Traffic looks kind of similar but multiple messages come at the same time rather than at intervals. Fire request from client happens many frames before an object spawn message.
+-In general messages look quite messy at closer inspection.
 
 ## Physical Projectile Test
 * Ideal Conditions
 * Host: Projectile appears on click and moves smoothly
 * Client: Very similar experience to host. Projectile moves smoothly and appears on click without any split second freeze. Only issue is that the projectile sometimes bounces off walls or targets before disappearing but definitely better than before where it would just disappear before hitting anything.
 * Profiler: Message sizes are the same but we save some network traffic by not having the projectiles sending network transform constantly. We also introduced bouncing without adding any
-additional traffic
+additional traffic.
 
 ## Bad Connection
 * Host: Nothing much to add. No differences observed compared to ideal.
-* Client: Projectiles sometimes bounce for longer than before before dying. There isn't much delay when host shoots. Projectiles still move smoothly. Still some input lag but overall much better experience
+* Client: Projectiles sometimes bounce for longer than before dying. There isn't much delay when host shoots. Projectiles still move smoothly. Still some input lag but overall much better experience
 * Profiler: No messages to clump up since we now simulate visuals on the clientside. Less traffic might also improve other gameplay areas?
 
 ---
