@@ -21,8 +21,8 @@ Solution: Replaced constant transform updates with one-time spawn replication (`
 ---
 
 ## Authority & Ownership
-Server-Authoritative Physics: The server owns all `NetworkProjectile` instances (`Ownership = Server`), validates incoming `RequestFireRpc` calls (`ServerFireRequest` sequence checks + `WeaponCooldown`), simulates authoritative `Rigidbody` collisions, counts wall bounces, and applies damage via `IDamageable` (`NetworkDamageTestTarget`).
-Client Simulation: Client receives the spawned `NetworkProjectile` and runs a local, visual-only `Rigidbody` simulation (`clientside = true`). Client never applies damage locally and never despawns networked projectiles themselves. Cleanup is driven by the server calling `NetworkObject.Despawn(true)`.
+Server-Authoritative Physics: The server owns all `NetworkProjectile` instances, simulates authoritative `Rigidbody` collisions, counts wall bounces, and applies damage via `IDamageable` interface.
+Client Simulation: Client receives the spawned `NetworkProjectile` and runs a local, visual-only `Rigidbody` simulation. Client never applies damage locally and never despawns networked projectiles themselves. Cleanup is driven by the server calling `NetworkObject.Despawn()`.
 
 Removed `NetworkTransform` from `PhysicalProjectile`: Eliminates per-tick `23 Byte` position packets while projectiles are moving.
 The server writes `initialPosition` and `initialVelocity` to `NetworkVariables` in `OnNetworkSpawn()`, and the client initializes its local `Rigidbody` velocity from those values.
